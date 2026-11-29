@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-10-18T02:50:11",
+  "run_at": "2026-11-29T04:14:11",
   "python": "3.12.10",
   "platform": "Windows-11-10.0.26200-SP0",
   "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
@@ -10,5 +10,5 @@
   "calls_per_repeat": 50,
   "algorithm_order": "shuffled per repeat with random.Random(seed)",
   "garbage_collector": "disabled during timing",
-  "rows": 12294
+  "rows": 36774
 }

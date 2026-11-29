@@ -1,7 +1,7 @@
 """Improved experiment runner (testing and evaluation).
 
 Runs UCS, Greedy Best-First and A* from main.py (unchanged) on every ordered
-start/goal pair of all 13 graphs and writes testing_package/detailed_results.csv.
+start/goal pair of all 16 graphs and writes testing_package/detailed_results.csv.
 
 What is different from run_experiments.py:
   * includes the OTU campus graph (reported separately as dataset "campus")
@@ -59,7 +59,7 @@ def run(name, nodes, positions, adjacency, start, goal):
     if name == "UCS":
         return main.uniform_cost_search(nodes, adjacency, start, goal)
     if name == "Greedy":
-        return main.greedy_best_first_search(nodes, positions, adjacency, start, goal)
+        return main.greedy_best_first_search(positions, adjacency, start, goal)
     return main.a_star_search(nodes, positions, adjacency, start, goal)
 
 
@@ -143,11 +143,11 @@ def main_run():
         weights = exact_weights(graph)
         dist = floyd_warshall(weights)
 
-        campus = file.name == "graph_otu_real.json"
+        campus = file.name == "graph_otu_campus_real.json"
         dataset = "campus" if campus else "synthetic"
         layout = len(nodes)
-        density = "real" if campus else file.stem.split("_")[2]
-        labels = {k: v.get("label", "") for k, v in graph.get("nodes", {}).items()} if campus else {}
+        density = "real" if campus else graph["density"]
+        labels = graph.get("labels", {}) if campus else {}
 
         heuristic_rows.append({"graph": file.name, "dataset": dataset, **heuristic_check(positions, weights, dist)})
 
@@ -166,7 +166,7 @@ def main_run():
 
             for name in ALGORITHMS:
                 counting = CountingAdjacency(adjacency)
-                path, cost, pops, _ = run(name, nodes, positions, counting, start, goal)
+                path, cost, pops, _, _ = run(name, nodes, positions, counting, start, goal)
                 expanded = counting.expanded
 
                 valid = (
