@@ -167,6 +167,7 @@ Introtoaiprojectgrp09/
     ├── graph_generator.py         Copy of group9_graphs/graph_generator.py
     └── group9_graphs/             Working folder: run all commands from here
         ├── main.py                Graph loading and the four search algorithms
+        ├── visualization.py       Interactive route planner and graph visualization
         ├── graph_generator.py     Campus graph definition and synthetic graph generator
         ├── run_experiments_v2.py  All-pairs testing and evaluation script
         ├── graphs/                13 graph files (JSON)
@@ -196,6 +197,8 @@ shows all 13 graphs.
   be installed.
 - `graph_generator.py`, when run directly, needs `matplotlib`. You do not need to run it: the graph
   files are already in `graphs/`, and running it rewrites the files in `graphs/` and `graph_images/`.
+
+- visualization.py requires matplotlib and PyQt6 for interactive graph visualization. Install these dependencies using: python3 -m pip install matplotlib PyQt6
 
 ### Run the program
 
@@ -232,8 +235,43 @@ Available graphs: `graph_otu_real.json`, and `graph_N_D.json` where N is 12, 15,
 - **start:** the lowest ID (always `0`)
 - **goal:** the highest ID (`11` for the campus graph, `24` for the 25-node graphs)
 
-There is no graphical interface; output is printed to the terminal. To compare the algorithms on
+The main.py program displays its results in the terminal, while visualization.py provides an interactive route visualization. To compare the algorithms on
 every start/goal pair, use the testing script described in [Section 10](#10-reproducing-the-experiments).
+
+### Interactive route planner
+
+To run the interactive route planner, open the terminal
+in the `group9_graphs` folder and run:
+
+```bash
+python3 visualization.py
+```
+
+The interactive route planner allows users to:
+
+- Select the Ontario Tech campus graph or a synthetic graph.
+- Choose between 12, 15, 20, 30 and 50-node synthetic graphs.
+- Select sparse, medium or dense graph connectivity.
+- Choose a starting location and destination.
+- Select UCS, Greedy Best-First Search or A* Search.
+- View the selected route, path cost, nodes explored and execution time.
+- Run multiple searches without restarting the program.
+
+The graph uses the following colour scheme:
+
+| Colour | Meaning |
+|---|---|
+| Green | Starting location |
+| Blue | Destination |
+| Red | Selected route |
+| Orange | Explored nodes outside the selected route |
+| Grey | Unexplored nodes |
+
+The visualization uses Matplotlib with the QtAgg backend.
+It was tested on macOS, including consecutive searches
+without restarting the program.
+
+
 
 ## 6. Example output
 
